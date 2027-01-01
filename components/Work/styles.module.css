@@ -150,6 +150,13 @@
   }
 }
 
+/* Opening by itself, a card takes its time */
+.link[data-active],
+.link[data-active] :is(.logo, .stage, .badge, .details) {
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @media (max-height: 760px) and (min-width: 861px) {
   .stage {
     width: min(50%, 42svh);
