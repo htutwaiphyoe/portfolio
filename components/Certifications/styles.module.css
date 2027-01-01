@@ -51,12 +51,14 @@
   transition: transform 0.35s;
 }
 
-.list a:is(:hover, :focus-visible) h3 {
-  transform: translateX(16px);
-}
+@media (hover: hover) {
+  .list a:is(:hover, :focus-visible) h3 {
+    transform: translateX(16px);
+  }
 
-.list a:is(:hover, :focus-visible) .arrow {
-  transform: translate(4px, -4px);
+  .list a:is(:hover, :focus-visible) .arrow {
+    transform: translate(4px, -4px);
+  }
 }
 
 /* The certificate that follows the pointer */

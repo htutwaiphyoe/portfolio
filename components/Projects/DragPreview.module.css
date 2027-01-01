@@ -92,7 +92,7 @@
   background: #0006;
 }
 
-:is(a:hover, a:focus-visible, a[data-centred]) .preview {
+:is(a:not([data-active]):hover, a:focus-visible, a[data-playing]) .preview {
   .upperList {
     height: 40.3cqh;
   }

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import CentredLink from "@/components/CentredLink";
+import ShowcaseLink from "@/components/ShowcaseLink";
 import Icon from "@/components/Icon";
 import { projects } from "@/content/projects";
 import arrow from "@/images/icons/arrow.svg";
@@ -13,7 +13,7 @@ export default function Projects() {
       <ul className={styles.projects}>
         {projects.map(({ name, description, href, logo, cover }) => (
           <li key={name}>
-            <CentredLink href={href} className={styles.link}>
+            <ShowcaseLink href={href} className={styles.link}>
               <div className={styles.cover} aria-hidden="true">
                 {cover ? (
                   <Image src={cover} alt="" fill sizes="(max-width: 860px) 100vw, 40vw" />
@@ -29,7 +29,7 @@ export default function Projects() {
                 </div>
                 <Icon src={arrow} className={styles.arrow} />
               </div>
-            </CentredLink>
+            </ShowcaseLink>
           </li>
         ))}
       </ul>

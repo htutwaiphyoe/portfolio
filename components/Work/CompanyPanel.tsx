@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
-import CentredLink from "@/components/CentredLink";
+import ShowcaseLink from "@/components/ShowcaseLink";
 import Icon from "@/components/Icon";
 import type { Company } from "@/content/companies";
 import arrow from "@/images/icons/arrow.svg";
@@ -20,7 +20,7 @@ export default function CompanyPanel({ company, card }: CompanyPanelProps) {
       className={styles.company}
       style={{ "--brand": brandColor, "--on-brand": textColor } as CSSProperties}
     >
-      <CentredLink href={href} className={styles.link}>
+      <ShowcaseLink href={href} className={styles.link}>
         <Image src={logo} alt="" sizes="190px" className={styles.logo} />
         <div className={styles.stage} aria-hidden="true">
           {card}
@@ -39,7 +39,7 @@ export default function CompanyPanel({ company, card }: CompanyPanelProps) {
           </div>
           <Icon src={arrow} className={styles.arrow} />
         </div>
-      </CentredLink>
+      </ShowcaseLink>
     </li>
   );
 }
