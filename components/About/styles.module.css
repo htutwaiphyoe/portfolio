@@ -1,0 +1,144 @@
+.about {
+  display: grid;
+  grid-template: "title bio" "facts bio" 1fr / 1fr 1.7fr;
+  gap: clamp(28px, 3.6vw, 56px) clamp(28px, 5vw, 80px);
+  padding: clamp(88px, 6.6vw, 104px) var(--page-padding) clamp(56px, 6.6vw, 104px);
+  overflow: clip;
+  background: var(--violet);
+}
+
+.title {
+  grid-area: title;
+}
+
+.lastWord {
+  white-space: nowrap;
+}
+
+.dot {
+  display: inline-block;
+  width: 0.3em;
+  height: 0.3em;
+  margin-left: 0.1em;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.lastWord[data-in-view="false"] .dot {
+  opacity: 0;
+}
+
+.lastWord[data-in-view="true"] .dot {
+  animation: bounce-in 1.25s linear 0.12s both;
+}
+
+.facts {
+  grid-area: facts;
+  display: grid;
+  align-content: start;
+  gap: 20px;
+  max-width: 380px;
+}
+
+.facts dt {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.facts dd {
+  font-size: clamp(19px, 1.6vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+
+.bio {
+  grid-area: bio;
+}
+
+.lead {
+  font-size: clamp(27px, 3.5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.17;
+  text-wrap: pretty;
+}
+
+.story {
+  display: grid;
+  gap: 1.1em;
+  max-width: 36em;
+  margin-top: clamp(24px, 3vw, 44px);
+  font-size: clamp(18px, 1.55vw, 22px);
+}
+
+.story b,
+.underlined {
+  font-weight: 600;
+}
+
+/* A hand-drawn stroke that draws itself once the title's dot has landed */
+.underlined {
+  position: relative;
+  isolation: isolate;
+  margin: 0 -0.1em;
+  padding: 0 0.18em 0.22em;
+  white-space: nowrap;
+}
+
+.underlined::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 0.82em;
+  background: var(--lime);
+  mask: url("../../images/underline.svg") 0 0 / 100% 100% no-repeat;
+  clip-path: inset(0);
+  transition: clip-path 0.8s cubic-bezier(0.65, 0, 0.35, 1) 1.35s;
+}
+
+.underlined[data-in-view="false"]::before {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+@keyframes bounce-in {
+  0% {
+    transform: translate(-9em, -3.6em);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+  }
+  38% {
+    transform: translate(-4.6em, 0);
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  56% {
+    transform: translate(-2.5em, -1.1em);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+  }
+  74% {
+    transform: translate(-0.9em, 0);
+    animation-timing-function: cubic-bezier(0, 0.5, 0.5, 1);
+  }
+  87% {
+    transform: translate(-0.3em, -0.3em);
+    animation-timing-function: cubic-bezier(0.5, 0, 1, 0.6);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .about {
+    grid-template: "title" "bio" "facts" / 1fr;
+    padding-block: 48px;
+    /* Keeps the title below the menu when a menu link jumps here */
+    scroll-margin-top: 32px;
+  }
+
+  .underlined::before {
+    transition-delay: 0.3s;
+  }
+}

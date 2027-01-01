@@ -1,0 +1,108 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-rows: 100%;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--black);
+  color: #fff;
+}
+
+/* The name, and the lime copy of it that only shows inside the spotlight */
+.layer {
+  grid-area: 1 / 1;
+  display: grid;
+  place-content: center;
+  padding-top: 20px;
+  font-size: min(8vw, 20svh);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.layer h1 {
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.spotlight {
+  background: var(--lime);
+  color: var(--black);
+  clip-path: circle(
+    clamp(70px, 14vw, 120px) at var(--spotlight-x, 80%) var(--spotlight-y, 70%)
+  );
+}
+
+.tagline {
+  width: min(86vw, 32em);
+  margin: clamp(18px, 2vw, 28px) auto 0;
+  font-size: clamp(17px, 1.5vw, 21px);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.tagline b {
+  display: block;
+  font-size: 1.25em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tile {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: #000;
+  box-shadow: inset 0 0 0 1.5px #3b3b46;
+  color: #f4f4f6;
+  cursor: grab;
+  touch-action: pan-y;
+  transition:
+    color 0.25s,
+    box-shadow 0.25s;
+  user-select: none;
+  will-change: transform;
+}
+
+.tile[data-lit] {
+  box-shadow:
+    inset 0 0 0 1.5px #3b3b46,
+    0 10px 26px #0005;
+  color: var(--brand);
+}
+
+.tile:active {
+  z-index: 1;
+  cursor: grabbing;
+}
+
+/* Tiles stay hidden until they have been given their places */
+.hero:not([data-ready]) .tile {
+  visibility: hidden;
+}
+
+.icon {
+  width: var(--icon-size);
+  height: var(--icon-size);
+}
+
+@media (max-width: 860px) {
+  .layer {
+    font-size: 13vw;
+  }
+
+  .tile {
+    width: 46px;
+  }
+}
