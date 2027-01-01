@@ -6,8 +6,8 @@ import { playOnScroll } from "./playOnScroll";
 const NO_HOVER = "(hover: none), (max-width: 860px)";
 
 /**
- * A link that opens in a new tab and shows more on hover. Where there is no hover it gets
- * data-active, to always show everything, and its animations follow the scroll position.
+ * A link that opens in a new tab and shows more on hover. Where there is no hover, scrolling
+ * plays the same effect: it gets data-active, to style like :hover.
  */
 export default function ShowcaseLink(props: ComponentPropsWithoutRef<"a">) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -19,8 +19,7 @@ export default function ShowcaseLink(props: ComponentPropsWithoutRef<"a">) {
 
     function update() {
       stop?.();
-      link.toggleAttribute("data-active", noHover.matches);
-      stop = noHover.matches ? playOnScroll(link) : undefined;
+      stop = noHover.matches ? playOnScroll(link, "data-active") : undefined;
     }
 
     update();

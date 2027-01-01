@@ -104,7 +104,7 @@
   translate: 4px -4px;
 }
 
-/* Pointed at, focused, or always where there is no hover */
+/* Pointed at, focused, or scrolled to where there is no hover */
 .link:is(:hover, :focus-visible, [data-active]) {
   color: #fff;
   outline-color: var(--lime);
@@ -120,18 +120,6 @@
 
   .logo {
     filter: brightness(0) invert(1);
-  }
-}
-
-/* On touch screens the picture zooms out while scrolling */
-.link[data-active] .cover img {
-  animation: zoom-out 1s linear backwards;
-  transition: none;
-}
-
-@keyframes zoom-out {
-  from {
-    scale: 1.35;
   }
 }
 

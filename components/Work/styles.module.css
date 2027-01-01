@@ -122,7 +122,7 @@
   transition: opacity 0.3s;
 }
 
-/* Pointed at, focused, or always where there is no hover */
+/* Pointed at, focused, or scrolled to where there is no hover */
 .link:is(:hover, :focus-visible, [data-active]) {
   background: var(--brand);
   color: var(--on-brand);

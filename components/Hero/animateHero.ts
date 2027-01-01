@@ -42,6 +42,7 @@ const createTile = (element: HTMLElement): Tile => ({
 export function animateHero(hero: HTMLElement) {
   const tiles = [...hero.querySelectorAll<HTMLElement>("[data-depth]")].map(createTile);
   const isCalm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const noHover = matchMedia("(hover: none), (max-width: 860px)");
   const listeners = new AbortController();
   const { signal } = listeners;
 
@@ -141,10 +142,13 @@ export function animateHero(hero: HTMLElement) {
   }
 
   function handlePointerMove({ clientX, clientY }: PointerEvent) {
-    const box = hero.getBoundingClientRect();
-    followsPointer = true;
-    target.x = (clientX - box.left) / box.width;
-    target.y = (clientY - box.top) / box.height;
+    // Without hover the spotlight keeps to its own path
+    followsPointer = !noHover.matches;
+    if (followsPointer) {
+      const box = hero.getBoundingClientRect();
+      target.x = (clientX - box.left) / box.width;
+      target.y = (clientY - box.top) / box.height;
+    }
     if (dragged) drag(dragged, clientX, clientY);
     wake();
   }
