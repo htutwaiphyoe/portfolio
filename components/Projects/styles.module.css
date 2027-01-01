@@ -123,6 +123,18 @@
   }
 }
 
+/* On touch screens the picture zooms out while scrolling */
+.link[data-active] .cover img {
+  animation: zoom-out 1s linear backwards;
+  transition: none;
+}
+
+@keyframes zoom-out {
+  from {
+    scale: 1.35;
+  }
+}
+
 @media (max-width: 860px) {
   .projects {
     grid-template-columns: 1fr;
