@@ -8,7 +8,8 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  height: 88cqw;
+  gap: 5cqw;
+  min-height: 88cqw;
   margin-top: 6cqw;
   padding: 6cqw;
   border-radius: 6cqw;
@@ -42,6 +43,7 @@
 }
 
 .spots i {
+  position: relative;
   aspect-ratio: 1;
   border: 0.6cqw solid #6b6b78;
   border-radius: 50%;
@@ -49,14 +51,15 @@
 
 .spots i::before {
   content: "";
-  display: block;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   border-radius: 50%;
   background: #00c066;
 }
 
 .button {
   position: relative;
+  flex: none;
   overflow: hidden;
   padding: 3.4cqw;
   border-radius: 9cqw;
@@ -78,7 +81,7 @@
 }
 
 /* As in PostCard: the styles above are the finished picture */
-:is(a:hover, a:focus-visible, a[data-centred]) .card {
+:is(a:not([data-active]):hover, a:focus-visible, a[data-playing]) .card {
   .count {
     animation: count-spots 1.95s linear 0.2s backwards;
   }

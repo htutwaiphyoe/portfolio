@@ -109,7 +109,7 @@
   transition: translate 0.35s;
 }
 
-.link:hover .arrow {
+.link:not([data-active]):hover .arrow {
   translate: 4px -4px;
 }
 
@@ -122,8 +122,8 @@
   transition: opacity 0.3s;
 }
 
-/* Pointed at, focused, or in the middle of a touch screen */
-.link:is(:hover, :focus-visible, [data-centred]) {
+/* Pointed at, focused, or always where there is no hover */
+.link:is(:hover, :focus-visible, [data-active]) {
   background: var(--brand);
   color: var(--on-brand);
   outline-color: var(--on-brand);
@@ -172,7 +172,7 @@
   }
 
   .stage {
-    width: min(74%, 40svh);
+    width: min(80%, 46svh);
     margin-bottom: max(9svh, 130px);
   }
 }
