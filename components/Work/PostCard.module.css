@@ -174,7 +174,7 @@
  * The styles above are the finished picture. Each animation plays towards it,
  * so the card never jumps when it fades out or when motion is turned off.
  */
-:is(a:not([data-active]):hover, a:focus-visible, a[data-playing]) .card {
+:is(a:hover, a:focus-visible, a[data-active]) .card {
   .count {
     animation: count-likes 2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
   }

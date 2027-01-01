@@ -97,6 +97,18 @@
   height: var(--icon-size);
 }
 
+/* The spotlight is a hover effect, so touch screens go without it */
+@media (hover: none), (max-width: 860px) {
+  .spotlight {
+    display: none;
+  }
+
+  .tile[data-lit] {
+    box-shadow: inset 0 0 0 1.5px #3b3b46;
+    color: #f4f4f6;
+  }
+}
+
 @media (max-width: 860px) {
   .layer {
     font-size: 13vw;

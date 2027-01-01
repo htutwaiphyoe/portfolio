@@ -81,7 +81,7 @@
 }
 
 /* As in PostCard: the styles above are the finished picture */
-:is(a:not([data-active]):hover, a:focus-visible, a[data-playing]) .card {
+:is(a:hover, a:focus-visible, a[data-active]) .card {
   .count {
     animation: count-spots 1.95s linear 0.2s backwards;
   }
