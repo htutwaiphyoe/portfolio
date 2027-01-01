@@ -1,0 +1,103 @@
+.board {
+  --square: 12.5vw;
+  /* 0 while the section fills the screen, up to 1 while it is still below */
+  --away: max(0, var(--offset, 0) - 0.06);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: max(100svh, 600px);
+  padding: 100px var(--page-padding) 30px;
+  overflow: hidden;
+  background: repeating-conic-gradient(#01010112 0 25%, #0000 0 50%) 0 0 /
+    calc(var(--square) * 2) calc(var(--square) * 2) var(--lime);
+}
+
+.board :focus-visible {
+  outline-color: var(--ink);
+}
+
+.title {
+  margin-top: auto;
+  font-size: min(18.9vw, 33svh);
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+}
+
+/* The two lines slide in from opposite sides */
+.title span {
+  display: block;
+  transform: translateX(calc(var(--away) * -95vw));
+  white-space: nowrap;
+}
+
+.title span + span {
+  text-align: right;
+  transform: translateX(calc(var(--away) * 95vw));
+}
+
+.button {
+  align-self: center;
+  margin-bottom: auto;
+  padding: 0.95em 1.7em;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: clamp(17px, 1.6vw, 25px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.socials {
+  display: flex;
+  gap: 6px;
+  margin-left: -9px;
+}
+
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.socials span {
+  width: 26px;
+  height: 26px;
+  transition: transform 0.2s;
+}
+
+.socials a:is(:hover, :focus-visible) span {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 860px) {
+  .board {
+    --square: 25vw;
+    /* Shorter than the screen, so the title lands once the section has come in */
+    --away: max(0, 0.96 - var(--enter, 1));
+
+    gap: 22px;
+    min-height: 440px;
+    padding-block: 48px 24px;
+  }
+
+  .button {
+    font-size: 17px;
+  }
+}

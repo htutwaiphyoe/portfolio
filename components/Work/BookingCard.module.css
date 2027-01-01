@@ -1,0 +1,112 @@
+@property --booked {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 20;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 88cqw;
+  margin-top: 6cqw;
+  padding: 6cqw;
+  border-radius: 6cqw;
+  background: var(--black);
+  color: #fff;
+}
+
+.heading {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 4px;
+  font-size: clamp(15px, 1.05vw, 18px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.4;
+}
+
+.count {
+  counter-reset: booked var(--booked);
+}
+
+.count::after {
+  content: counter(booked) " / 20";
+}
+
+.spots {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3cqw 5.5cqw;
+  padding: 0 9cqw;
+}
+
+.spots i {
+  aspect-ratio: 1;
+  border: 0.6cqw solid #6b6b78;
+  border-radius: 50%;
+}
+
+.spots i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  background: #00c066;
+}
+
+.button {
+  position: relative;
+  overflow: hidden;
+  padding: 3.4cqw;
+  border-radius: 9cqw;
+  background: #bfffce;
+  color: var(--ink);
+  font-size: 4.6cqw;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Covers "Fully booked" until the last spot is taken */
+.button span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  visibility: hidden;
+}
+
+/* As in PostCard: the styles above are the finished picture */
+:is(a:hover, a:focus-visible, a[data-centred]) .card {
+  .count {
+    animation: count-spots 1.95s linear 0.2s backwards;
+  }
+
+  .spots i::before {
+    animation: pop 0.3s var(--spring) calc(0.15s + var(--order) * 0.1s) backwards;
+  }
+
+  .button span {
+    animation: cover 2.15s;
+  }
+}
+
+@keyframes count-spots {
+  from {
+    --booked: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes cover {
+  from,
+  to {
+    visibility: visible;
+  }
+}

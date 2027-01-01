@@ -1,0 +1,124 @@
+/* Sized in cqw and cqh, so the lists fill a column of any size */
+.preview {
+  --row: 7.1cqh;
+  --move: 0.6s cubic-bezier(0.3, 0.9, 0.3, 1) 0.35s;
+
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.upperList,
+.lowerList {
+  position: absolute;
+  inset-inline: 10cqw;
+  background: #1f1f29;
+  transition:
+    height var(--move),
+    top var(--move);
+}
+
+.upperList {
+  top: 10cqh;
+  height: 33.2cqh;
+}
+
+.lowerList {
+  top: 45.2cqh;
+  height: 40.3cqh;
+}
+
+/* The list title */
+.upperList::before,
+.lowerList::before {
+  content: "";
+  position: absolute;
+  top: 1.8cqh;
+  left: 5cqw;
+  width: 24cqw;
+  height: 1cqh;
+  background: #8b8b9c;
+}
+
+.preview i {
+  position: absolute;
+  left: 5cqw;
+  width: 70cqw;
+  height: 6cqh;
+  background: #393946;
+  transition: translate var(--move);
+}
+
+.preview i::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 5cqw;
+  width: 32cqw;
+  height: 0.9cqh;
+  background: #ffffff38;
+  translate: 0 -50%;
+}
+
+.preview div i:nth-child(1) {
+  top: 4.6cqh;
+}
+
+.preview div i:nth-child(2) {
+  top: 11.7cqh;
+}
+
+.preview div i:nth-child(3) {
+  top: 18.8cqh;
+}
+
+.preview div i:nth-child(4) {
+  top: 25.9cqh;
+}
+
+/* Leaves a gap for the moving card */
+.lowerList i:nth-child(n + 3) {
+  translate: 0 var(--row);
+}
+
+.preview .movingCard {
+  top: 64cqh;
+  left: 15cqw;
+  background: var(--lime);
+  transition: translate 0.75s cubic-bezier(0.3, 0.9, 0.3, 1) 0.3s;
+}
+
+.preview .movingCard::before {
+  background: #0006;
+}
+
+:is(a:hover, a:focus-visible, a[data-centred]) .preview {
+  .upperList {
+    height: 40.3cqh;
+  }
+
+  .upperList i:nth-child(n + 2) {
+    translate: 0 var(--row);
+  }
+
+  .lowerList {
+    top: 52.3cqh;
+    height: 33.2cqh;
+  }
+
+  .lowerList i:nth-child(n + 3) {
+    translate: 0;
+  }
+
+  .movingCard {
+    translate: 0 -42.3cqh;
+    animation: lift 0.85s ease 0.25s;
+  }
+}
+
+@keyframes lift {
+  40% {
+    rotate: 4deg;
+    scale: 1.05;
+  }
+}

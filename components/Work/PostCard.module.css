@@ -1,0 +1,236 @@
+@property --likes {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 128;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 88cqw;
+  margin-top: 6cqw;
+  padding: 6cqw;
+  overflow: hidden;
+  border-radius: 6cqw;
+  background: var(--black);
+  color: #fff;
+}
+
+.card :is(b, small) {
+  display: block;
+}
+
+.card strong {
+  font-size: 11.6cqw;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.author,
+.comment {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  line-height: 1.25;
+}
+
+.author svg {
+  width: 12cqw;
+}
+
+.author b {
+  font-size: 4.6cqw;
+}
+
+.author small {
+  color: #b3b3bd;
+  font-size: 4cqw;
+}
+
+.reactions {
+  padding-bottom: 6cqw;
+  border-bottom: 1px solid #ffffff24;
+}
+
+.likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 2.8cqw 4.6cqw 2.8cqw 3.8cqw;
+  border-radius: 12cqw;
+  background: #3b41ec;
+  font-size: 5.8cqw;
+  font-weight: 700;
+  line-height: 1;
+  transform-origin: 20% 50%;
+}
+
+.likes > :first-child {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.count {
+  min-width: 1.9em;
+  counter-reset: likes var(--likes);
+}
+
+.count::after {
+  content: counter(likes);
+}
+
+.comment {
+  align-items: flex-end;
+}
+
+.comment svg {
+  width: 10cqw;
+}
+
+.comment p {
+  padding: 2.6cqw 4.4cqw;
+  border-radius: 5cqw 5cqw 5cqw 1.4cqw;
+  background: #26262f;
+}
+
+.comment b {
+  color: #b3b3bd;
+  font-size: 4cqw;
+}
+
+.comment small {
+  font-size: 4.8cqw;
+}
+
+.floatingHeart {
+  position: absolute;
+  right: var(--right);
+  bottom: var(--bottom);
+  width: var(--size);
+  height: var(--size);
+  color: #6f89fc;
+}
+
+.floatingHeart:nth-of-type(odd) {
+  --tilt: -30deg;
+}
+
+.floatingHeart:nth-of-type(even) {
+  --tilt: 30deg;
+}
+
+.floatingHeart:nth-of-type(1) {
+  --order: 0;
+  --right: 28cqw;
+  --bottom: 30.5cqw;
+  --size: 5cqw;
+
+  color: #fff;
+}
+
+.floatingHeart:nth-of-type(2) {
+  --order: 1;
+  --right: 17cqw;
+  --bottom: 35cqw;
+  --size: 6.6cqw;
+}
+
+.floatingHeart:nth-of-type(3) {
+  --order: 2;
+  --right: 6cqw;
+  --bottom: 30cqw;
+  --size: 9.2cqw;
+
+  color: #fff;
+}
+
+.floatingHeart:nth-of-type(4) {
+  --order: 3;
+  --right: 6cqw;
+  --bottom: 48cqw;
+  --size: 5.5cqw;
+}
+
+.floatingHeart:nth-of-type(5) {
+  --order: 4;
+  --right: 18cqw;
+  --bottom: 69cqw;
+  --size: 5.5cqw;
+
+  color: #fff;
+}
+
+.floatingHeart:nth-of-type(6) {
+  --order: 5;
+  --right: 5.5cqw;
+  --bottom: 66cqw;
+  --size: 9.2cqw;
+}
+
+/*
+ * The styles above are the finished picture. Each animation plays towards it,
+ * so the card never jumps when it fades out or when motion is turned off.
+ */
+:is(a:hover, a:focus-visible, a[data-centred]) .card {
+  .count {
+    animation: count-likes 2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s backwards;
+  }
+
+  .likes {
+    animation: pulse 0.45s ease-in-out 0.1s;
+  }
+
+  .floatingHeart {
+    animation: float-up 0.95s cubic-bezier(0.65, 0, 0.35, 1) calc(0.2s + var(--order) * 0.2s)
+      backwards;
+  }
+
+  .comment svg {
+    animation: pop 0.35s var(--spring) 1.55s backwards;
+  }
+
+  .comment p {
+    animation: slide-in 0.55s cubic-bezier(0.65, 0, 0.35, 1) 1.75s backwards;
+  }
+}
+
+@keyframes count-likes {
+  from {
+    --likes: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes float-up {
+  from {
+    opacity: 0;
+    transform: translateY(calc(8cqw + var(--order) * 6cqw)) rotate(var(--tilt)) scale(0.4);
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(9cqw);
+  }
+  60% {
+    opacity: 1;
+  }
+}

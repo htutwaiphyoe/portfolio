@@ -1,0 +1,178 @@
+.companies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: max(560px, 100svh);
+  background: var(--black);
+  color: #fff;
+}
+
+.company {
+  --panel-padding: clamp(22px, 2.4vw, 40px);
+
+  min-width: 0;
+}
+
+.company + .company {
+  border-left: 1px solid #ffffff24;
+}
+
+.link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition:
+    background 0.4s,
+    color 0.35s;
+}
+
+.logo,
+.stage {
+  grid-area: 1 / 1;
+}
+
+.logo {
+  width: clamp(100px, 11vw, 190px);
+  height: clamp(100px, 11vw, 190px);
+  object-fit: contain;
+  transition:
+    opacity 0.3s,
+    scale 0.4s;
+}
+
+/* The cards inside are sized in cqw, so they scale with the stage */
+.stage {
+  container-type: inline-size;
+  width: min(62%, 54svh);
+  aspect-ratio: 1;
+  margin-bottom: 5svh;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.footer {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: var(--panel-padding);
+}
+
+.badge {
+  position: absolute;
+  top: calc(var(--panel-padding) + 4px);
+  left: var(--panel-padding);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: #111;
+  opacity: 0;
+  scale: 0.7;
+  transition:
+    opacity 0.3s,
+    scale 0.4s;
+}
+
+.badge img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+
+.details {
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.4;
+  transition: translate 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.details h3 {
+  margin-bottom: 4px;
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.details b {
+  font-weight: 600;
+}
+
+.arrow {
+  width: 30px;
+  height: 30px;
+  transition: translate 0.35s;
+}
+
+.link:hover .arrow {
+  translate: 4px -4px;
+}
+
+/* The previous company rests at half strength */
+.company + .company :is(.logo, .footer) {
+  opacity: 0.5;
+}
+
+.company + .company .footer {
+  transition: opacity 0.3s;
+}
+
+/* Pointed at, focused, or in the middle of a touch screen */
+.link:is(:hover, :focus-visible, [data-centred]) {
+  background: var(--brand);
+  color: var(--on-brand);
+  outline-color: var(--on-brand);
+  outline-offset: -8px;
+
+  .logo {
+    opacity: 0;
+    scale: 0.8;
+  }
+
+  .stage,
+  .footer {
+    opacity: 1;
+  }
+
+  .badge {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .details {
+    margin-right: 72px;
+    translate: 72px 0;
+  }
+}
+
+@media (max-height: 760px) and (min-width: 861px) {
+  .stage {
+    width: min(50%, 42svh);
+  }
+}
+
+@media (max-width: 860px) {
+  .companies {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .company {
+    height: max(540px, 70svh);
+  }
+
+  .company + .company {
+    border-top: 1px solid #ffffff24;
+    border-left: 0;
+  }
+
+  .stage {
+    width: min(74%, 40svh);
+    margin-bottom: max(9svh, 130px);
+  }
+}

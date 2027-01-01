@@ -1,0 +1,141 @@
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  height: max(560px, 100svh);
+}
+
+.projects li {
+  --shade: linear-gradient(#0000 0 0);
+}
+
+.projects li:nth-child(1) {
+  --shade:
+    radial-gradient(circle, #0009, #0000 34%), linear-gradient(#0002, #0000 40% 62%, #000d 92%);
+
+  background: var(--violet);
+}
+
+.projects li:nth-child(2) {
+  --shade:
+    radial-gradient(circle, #000b, #0000 32%),
+    linear-gradient(#0000 52%, #0d0d10e6 84%, var(--black));
+
+  background: var(--lime);
+}
+
+.projects li:nth-child(3) {
+  --shade: linear-gradient(#0004, #0008 42% 64%, #000e 94%);
+
+  background: var(--peach);
+}
+
+.link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  overflow: hidden;
+  text-decoration: none;
+  transition: color 0.35s;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  background: var(--black);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+/* Darkens the picture behind the logo and the text */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--shade);
+}
+
+.cover img {
+  object-fit: cover;
+  object-position: 50% 42%;
+  scale: 1.07;
+  transition: scale 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.logo {
+  position: relative;
+  width: clamp(96px, 10vw, 180px);
+  height: clamp(96px, 10vw, 180px);
+  filter: brightness(0);
+  object-fit: contain;
+  transition: filter 0.35s;
+}
+
+.footer {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding: clamp(22px, 2.4vw, 40px);
+}
+
+.footer h3 {
+  margin-bottom: 4px;
+  font-size: clamp(20px, 1.7vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.footer p {
+  font-size: clamp(15px, 1.05vw, 18px);
+  line-height: 1.4;
+}
+
+.arrow {
+  width: 30px;
+  height: 30px;
+  transition: translate 0.35s;
+}
+
+.link:is(:hover, :focus-visible) .arrow {
+  translate: 4px -4px;
+}
+
+/* Pointed at, focused, or in the middle of a touch screen */
+.link:is(:hover, :focus-visible, [data-centred]) {
+  color: #fff;
+  outline-color: var(--lime);
+  outline-offset: -8px;
+
+  .cover {
+    opacity: 1;
+  }
+
+  .cover img {
+    scale: 1;
+  }
+
+  .logo {
+    filter: brightness(0) invert(1);
+  }
+}
+
+@media (max-width: 860px) {
+  .projects {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .projects li {
+    height: max(340px, 58svh);
+  }
+
+  .projects li:nth-child(2) {
+    --shade:
+      radial-gradient(circle, #000a, #0000 30%),
+      linear-gradient(#0000 42%, #0d0d10e6 74%, var(--black));
+  }
+}

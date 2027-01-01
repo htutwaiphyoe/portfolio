@@ -1,0 +1,12 @@
+.icon {
+  display: block;
+  flex: none;
+  background: currentColor;
+  mask: center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .icon {
+    background: CanvasText;
+  }
+}

@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
-import { PropsWithChildren } from "react";
 import { Inter } from "next/font/google";
-import Navigation from "@/components/Navigation";
 import "./globals.css";
-import { cn } from "@/utils/helpers";
 
-const font = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ["latin"] });
+
+const title = "Htut Wai Phyo - Senior Product Engineer";
+const description =
+  "Senior Product Engineer based in Thailand with 5+ years of professional experience. Accessibility advocate and tech speaker.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.htutwaiphyo.pro/"),
-  title: "Htut Wai Phyo - Software Engineer",
-  description:
-    "Htut Wai Phyo, A skilled frontend engineer with over 4 years of experience in designing, developing, and maintaining SaaS web applications.",
-  openGraph: {
-    images: "/images/avatar.png",
-  },
+  title,
+  description,
+  openGraph: { title, description, url: "/", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
-function RootLayout({ children }: PropsWithChildren) {
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body className={cn("bg-gray-lightest", font.className)}>
-        <Navigation />
-        {children}
-      </body>
+    <html lang="en" data-scroll-behavior="smooth">
+      <body className={inter.className}>{children}</body>
     </html>
   );
 }
-
-export default RootLayout;
