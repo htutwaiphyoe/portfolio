@@ -1,0 +1,49 @@
+.header {
+  position: fixed;
+  inset: 14px 0 auto;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #2a2833;
+  color: #fff;
+  font-size: 15px;
+  pointer-events: auto;
+}
+
+.nav a {
+  padding: 9px 15px;
+  border-radius: 11px;
+  text-decoration: none;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.nav a:is(:hover, :focus-visible) {
+  background: #fff;
+  color: var(--ink);
+}
+
+.nav a:last-child {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .nav {
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 9px 8px;
+    font-size: 14px;
+  }
+}

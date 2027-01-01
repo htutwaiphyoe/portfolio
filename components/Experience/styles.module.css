@@ -1,0 +1,154 @@
+.experience {
+  padding: clamp(88px, 6.6vw, 104px) var(--page-padding) clamp(80px, 10vw, 150px);
+  background: #111;
+  color: #fff;
+}
+
+.experience h2 {
+  margin-bottom: clamp(28px, 3.6vw, 52px);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(250px, 31%) 1fr;
+  gap: 24px;
+}
+
+.years {
+  position: relative;
+  height: 28px;
+  color: #bdbdbd;
+  font-size: 14px;
+}
+
+.years span {
+  position: absolute;
+}
+
+.milestone {
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid #333;
+}
+
+.milestone h3 {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.milestone p {
+  color: #bdbdbd;
+  font-size: 15px;
+}
+
+.track {
+  position: relative;
+  height: 46px;
+}
+
+.bar {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--start) * 100%);
+  width: calc(var(--length) * 100%);
+  min-width: 14px;
+  border-radius: 12px;
+  transform-origin: left;
+}
+
+.work {
+  background: var(--lime);
+}
+
+.education {
+  background: var(--violet);
+}
+
+.legend {
+  display: flex;
+  gap: 22px;
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border-radius: 4px;
+  vertical-align: -1px;
+}
+
+/* Bars grow while they scroll into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .bar {
+      animation: grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* On small screens the timeline runs down the side and fills up while scrolling */
+@media (max-width: 860px) {
+  .experience {
+    padding-block: 48px;
+    /* Keeps the title below the menu when a menu link jumps here */
+    scroll-margin-top: 32px;
+  }
+
+  .axis {
+    display: none;
+  }
+
+  .milestone {
+    grid-template-columns: 10px 1fr;
+    gap: 18px;
+    align-items: stretch;
+    min-height: calc(var(--length) * 400px);
+    padding: 0 0 6px;
+    border: 0;
+  }
+
+  .milestone > :first-child {
+    padding-bottom: 26px;
+  }
+
+  .milestone p {
+    text-wrap: balance;
+  }
+
+  .track {
+    grid-area: 1 / 1;
+    height: auto;
+    overflow: clip;
+    border-radius: 5px;
+    background: #333;
+  }
+
+  .bar {
+    left: 0;
+    width: 100%;
+    min-width: 0;
+    border-radius: 5px;
+    transform-origin: top;
+    animation-name: grow-down;
+    animation-timeline: view(block 0% 35%);
+    animation-range: entry;
+  }
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0);
+  }
+}

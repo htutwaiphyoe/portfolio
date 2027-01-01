@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -20 520 520">
+  <!-- VarCamp's square mark, as the original logo (varcamp_logo_no_text_square_light.svg):
+       the pixel flame in white on a black square. Source of the favicon set: run
+       tools/qa/brand-kit.mjs with the icon option set to this file. -->
+  <rect x="-10" y="-20" width="520" height="520" fill="#ffffff"/>
+  <path fill="#dc1e4b" d="M230.41,357.87h-9.8v-19.59h-9.8v-48.98h29.39v58.77h19.59v-58.77h29.39v48.98h-9.8v19.59h-9.8v19.59h-39.19v-19.59ZM171.53,397.06h19.69v9.8h107.76v-9.8h19.59v-9.8h19.59v-9.8h9.8v-9.8h9.8v-9.8h9.8v-9.8h9.8v-9.8h9.8v-48.98h-19.59v-9.8h9.8v19.59h-9.8v9.8h-19.59v-29.39h9.8v-19.59h9.8v-39.18h-9.8v-19.59h-19.59v-9.8h9.8v19.59h-9.8v19.59h-9.8v9.8h-9.8v9.8h-9.8v9.8h-19.59v-9.8h-9.8v-9.8h-9.8v-29.39h9.8v-9.8h9.8v-9.8h9.8v-29.39h-9.8v-9.8h-9.8v-9.8h-19.59v-9.8h-19.59v-9.8h-9.8v-29.39h9.8v9.8h-19.59v9.8h-9.8v19.59h9.8v9.8h9.8v19.59h9.8v39.18h-9.8v9.8h-9.8v9.8h-19.59v-9.8h-9.8v-9.8h-9.8v-19.59h9.8v9.8h-19.59v9.8h-9.8v39.18h9.8v39.18h-9.8v19.59h-9.8v-9.8h-9.8v-9.8h-9.8v-29.39h-9.8v19.59h-9.8v78.37h9.8v9.8h9.8v9.8h9.8v9.8h9.8v9.8h19.59v9.8h-.1Z"/>
+</svg>

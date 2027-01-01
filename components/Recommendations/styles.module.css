@@ -1,0 +1,154 @@
+.recommendations {
+  --photo-size: clamp(44px, 3.9vw, 58px);
+
+  padding: clamp(88px, 8.4vw, 130px) var(--page-padding) clamp(56px, 6vw, 96px);
+  background: var(--violet);
+}
+
+.recommendations h2 {
+  max-width: 10em;
+  margin: 0 auto clamp(40px, 4.4vw, 70px);
+  text-align: center;
+}
+
+.faces {
+  display: inline-flex;
+  margin: 0 0.06em;
+  vertical-align: -0.1em;
+}
+
+.faces img {
+  width: 0.84em;
+  height: 0.84em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.05em var(--violet);
+  object-fit: cover;
+}
+
+.faces img + img {
+  margin-left: -0.24em;
+}
+
+.chat {
+  display: grid;
+  gap: clamp(22px, 2.4vw, 36px);
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.chat li {
+  --hidden: calc(1 - var(--enter, 1));
+
+  display: grid;
+}
+
+.date {
+  justify-self: center;
+  margin-bottom: clamp(14px, 1.6vw, 24px);
+  padding: 5px 16px;
+  border-radius: 99px;
+  background: #ffffff80;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.chat figure {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  width: min(100%, 820px);
+  opacity: calc(1 - var(--hidden) * 1.1);
+  transform: translateY(calc(var(--hidden) * 50px)) scale(calc(1 - var(--hidden) * 0.2));
+  transform-origin: 0 100%;
+}
+
+.photo {
+  flex: none;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.chat figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  padding: 0 6px 8px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.chat b {
+  font-weight: 600;
+}
+
+.chat blockquote {
+  padding: clamp(18px, 1.8vw, 28px) clamp(20px, 2vw, 32px);
+  border-radius: 28px 28px 28px 6px;
+  background: #fff;
+  font-size: clamp(16px, 1.3vw, 19px);
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.chat blockquote p + p {
+  margin-top: 0.75em;
+}
+
+.chat mark {
+  margin: 0 -0.06em;
+  padding: 0.06em 0.28em;
+  border-radius: 0.3em;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 600;
+  box-decoration-break: clone;
+}
+
+/* Every second message comes from the other side of the chat */
+.chat li:nth-child(even) figure {
+  flex-direction: row-reverse;
+  justify-self: end;
+  transform-origin: 100% 100%;
+}
+
+.chat li:nth-child(even) figcaption {
+  justify-content: flex-end;
+}
+
+.chat li:nth-child(even) blockquote {
+  border-radius: 28px 28px 6px;
+  background: var(--black);
+  color: #fff;
+}
+
+.source {
+  margin-top: clamp(26px, 2.8vw, 42px);
+  font-size: clamp(17px, 1.4vw, 20px);
+}
+
+.source a {
+  font-weight: 600;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.source a:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .recommendations {
+    --photo-size: 36px;
+
+    padding-block: 48px;
+  }
+
+  .chat figure {
+    gap: 8px;
+  }
+}
