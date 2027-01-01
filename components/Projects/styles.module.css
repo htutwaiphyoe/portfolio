@@ -123,6 +123,13 @@
   }
 }
 
+/* Opening by itself, a card takes its time */
+.link[data-active],
+.link[data-active] :is(.cover, .logo) {
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 @media (max-width: 860px) {
   .projects {
     grid-template-columns: 1fr;
